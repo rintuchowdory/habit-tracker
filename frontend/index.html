@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>HabitFlow 🔥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/src/style.css"/>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="header-inner">
+      <div class="logo">🔥 HabitFlow</div>
+      <div class="header-date" id="header-date"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="today">📋 Today</button>
+    <button class="tab-btn"        data-tab="stats">📊 Stats</button>
+    <button class="tab-btn"        data-tab="achieve">🏆 Achievements</button>
+    <button class="tab-btn"        data-tab="notif">🔔 Reminders</button>
+  </nav>
+
+  <main>
+    <!-- TODAY -->
+    <div class="tab-panel active" id="tab-today">
+      <section class="hero-section">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg"   cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" cx="60" cy="60" r="50" id="ring-fill"
+              stroke-dasharray="314" stroke-dashoffset="314"/>
+          </svg>
+          <div class="ring-label">
+            <span id="ring-pct">0%</span>
+            <small>today</small>
+          </div>
+        </div>
+        <div class="hero-text">
+          <h1 id="hero-title">Good evening! 👋</h1>
+          <p>You have <strong id="pending-count">0</strong> habits to complete today.</p>
+        </div>
+      </section>
+      <div class="section-header">
+        <h2>Today's Habits</h2>
+        <button class="add-btn" id="add-btn">+ New Habit</button>
+      </div>
+      <div class="habits-grid" id="habits-grid">
+        <div class="loading">Loading habits...</div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="tab-panel" id="tab-stats">
+      <div id="stats-panel"></div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="tab-panel" id="tab-achieve">
+      <div class="section-header" style="margin-bottom:20px">
+        <h2>🏆 Achievements</h2>
+      </div>
+      <div id="achieve-panel"></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="tab-panel" id="tab-notif">
+      <div id="notif-panel"></div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">New Habit</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Name</label>
+        <input type="text" id="habit-name" placeholder="e.g. Morning Run"/>
+        <label>Icon</label>
+        <div class="icon-grid" id="icon-grid"></div>
+        <label>Color</label>
+        <div class="color-grid" id="color-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="cancel-btn" id="cancel-btn">Cancel</button>
+        <button class="save-btn"   id="save-btn">Create Habit 🔥</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
